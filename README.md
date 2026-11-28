@@ -57,14 +57,11 @@ pip install proprioceptive-lens && lens
 | **Private memory** | Remembers your conversations across chats, on your computer, for any model. | Local SQLite file you can view or delete |
 | **For agents** | `lens mcp` lets Claude Code, Cursor or Claude Desktop ask your local model and see how sure it was. | Claude Code plugin included |
 
-## What it can't do (read this)
+## How to interpret the readings
 
-- **Confident mistakes.** Word probabilities can't catch a model that is wrong *and* sure. Example: `qwen3:4b` says the
-  17th US president was Garfield at 100% certainty (it was Andrew Johnson). Double-check catches *shaky* answers, not
-  these.
-- **Behaviour bars are readings, not proof.** They're right about three times in four on real prompts, not always.
-- **Steering is user-controlled on purpose.** Nothing steers automatically. Directions that made long answers worse
-  were withdrawn, and sliders stop at the strongest setting that passed.
+- **Token confidence** measures the model's probability for its output. Confident factual errors remain possible; double-checking focuses on uncertain answers.
+- **Behaviour readings** indicate patterns in internal state. In the reported real-prompt evaluation, they leaned the right way about three times in four.
+- **Steering controls** are opt-in, with model-specific strength limits based on the published evaluations.
 
 ## Install and run
 
@@ -121,7 +118,7 @@ measurements, and receives the write and a signed record of what happened. Measu
 (four pre-registered single runs, 669 stems): the route corrected 334 of 336 wrong answers with 0 harms, and 0 of 219
 correct answers flipped when exposed to a write. Scope: 25 validated fact relations (capitals and countries, currencies, languages, continents, elements, SI units and prefixes, planets, independence, reign, admission, battle, treaty and space-mission years,
 US states, US presidents, Olympic hosts, and years of birth, death, events, publication and founding) on that one model;
-it is not general fact-checking.
+these results apply to the specified three-option factual task.
 From 0.1.16 the target comes from evidence: your computer embeds the question with a small local embedding model
 (downloaded once, about 1.2 GB) and sends only that vector; the cloud retrieves an authenticated fact record and binds it to
 one of your options, or abstains. On 300 fresh questions the evidence binder bound a target 300 times with 0 wrong bindings; a hard gate on the model's
@@ -132,9 +129,9 @@ own uncertainty decides whether a write is attempted. The route is validated on 
 other assistant, and Proprioceptive AI's internal-state probe returns a fabrication-risk reading for each:
 low, elevated or high. It catches **blatant mismatches** in factual relations: who wrote what, capitals, landmarks, currencies,
 discoveries, chemical symbols. On claims where an unrelated real answer was swapped in, "high" flagged about 57% with
-about 2.5% false alarms. It does **not** catch plausible-sounding errors (for example a neighbouring country's currency,
-or a common misconception), and it doesn't handle numbers or dates. Treat "low" as "no red flag", never as
-confirmation. Your claims are read on your computer.
+about 2.5% false alarms. Its evaluated scope is blatant relational mismatches; plausible errors, numbers, and dates
+remain outside that scope. A low reading means no red flag was detected, rather than factual confirmation.
+Your claims are read on your computer.
 Available in the app API (`/api/claims`) and to Claude through `lens mcp` (`check_claims`).
 
 Deluxe is free, with no card and no time limit. Enter your email in the Steer panel, then paste the activation token
